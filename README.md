@@ -37,9 +37,9 @@ Check the website a minute or two later. If the change doesn't show up, refresh 
 
 **Keep images small.** About 2560 pixels on the longest side and under 5 MB is plenty for the web. GitHub rejects any file over 100 MB, and the whole site has to stay under 1 GB (it's about 620 MB now).
 
-## Adding a new post: use the editor
+## Adding a new project: use the editor
 
-Go to **zebulonzang.com/editor/**. It's a simple form:
+When there's something new to show, like a show, a finished film or a publication, go to **zebulonzang.com/editor/**. It's a simple form:
 
 1. Type a title. The web address fills itself in.
 2. Pick where the post should appear: Art, Film, Paperweight Biennale, and so on.

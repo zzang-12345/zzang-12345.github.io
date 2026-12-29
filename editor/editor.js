@@ -338,7 +338,7 @@
     var p = $('#thumb-preview');
     if (f) {
       p.src = URL.createObjectURL(f); p.hidden = false;
-      $('#thumb-label').textContent = thumbFile ? 'Separate thumbnail: ' + f.name : 'First image in the post.';
+      $('#thumb-label').textContent = thumbFile ? 'Separate grid picture: ' + f.name : 'First image on the page.';
     } else {
       p.hidden = true; $('#thumb-label').textContent = 'No image yet.';
     }
@@ -359,17 +359,17 @@
   }
 
   function validate(p) {
-    if (!p.title) return 'Give the post a title.';
+    if (!p.title) return 'Give the project a title.';
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) return 'The web address can only use lowercase letters, numbers and dashes.';
     if (RESERVED.test(p.slug)) return 'That web address is used by the site itself. Choose another.';
-    if (!p.cats.length) return 'Pick at least one place to show the post.';
+    if (!p.cats.length) return 'Pick at least one place to show the project.';
     if (!p.blocks.length) return 'Add some text, images or a video.';
     for (var i = 0; i < p.blocks.length; i++) {
       var b = p.blocks[i];
       if (b.type === 'video' && !videoEmbed(b.url)) return 'This video link doesn\'t look like Vimeo or YouTube: ' + (b.url || '(empty)');
     }
     if (!thumbFile && !p.blocks.some(function (b) { return b.type === 'image'; })) {
-      return 'Add at least one image, or choose a thumbnail. It\'s what shows in the category grid.';
+      return 'Add at least one image, or choose a grid picture. It\'s what shows in the category grid.';
     }
     return null;
   }
@@ -486,7 +486,7 @@
     }).then(function () {
       var page = fillTemplate(tpl, p.title, p.slug, prep.content, newest || null);
       var files = [{ path: p.slug + '/index.html', text: page }].concat(prep.files, extra);
-      return commitFiles(files, 'New post: ' + p.title, showProgress);
+      return commitFiles(files, 'New project: ' + p.title, showProgress);
     }).then(function () {
       dirty = false;
       var url = location.origin + '/' + p.slug + '/';
@@ -511,7 +511,7 @@
       fetch(url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         var el = $('#live-check');
         if (!el) return;
-        if (r.ok) { el.innerHTML = 'It\'s live now. <a href="' + url + '" target="_blank" rel="noopener">Open the post</a>.'; return; }
+        if (r.ok) { el.innerHTML = 'It\'s live now. <a href="' + url + '" target="_blank" rel="noopener">Open the project page</a>.'; return; }
         if (++tries < 30) { el.textContent = 'Waiting for GitHub to publish it…'; setTimeout(poll, 10000); }
         else el.textContent = 'Still not showing after 5 minutes. Check the "Actions" tab of the repository on GitHub.';
       }).catch(function () { if (++tries < 30) setTimeout(poll, 10000); });
