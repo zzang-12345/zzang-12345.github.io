@@ -15,6 +15,7 @@ This repository holds the website zebulonzang.com. The site used to run on WordP
 | Fonts, layout and styling | `wp-content/themes/ScreenThemeResFree/` |
 | Black intro screen with the video | `splash/`. See [The intro screen](#the-intro-screen) |
 | "Page not found" page | `404.html` |
+| The post editor | `editor/`. `editor/post-template.html` is the design new posts are built from |
 
 The `2019/`, `2020/` and other year folders, plus `author/` and `page/`, are older WordPress list pages. You can leave them alone.
 
@@ -36,15 +37,22 @@ Check the website a minute or two later. If the change doesn't show up, refresh 
 
 **Keep images small.** About 2560 pixels on the longest side and under 5 MB is plenty for the web. GitHub rejects any file over 100 MB, and the whole site has to stay under 1 GB (it's about 620 MB now).
 
-## Adding a new post
+## Adding a new post: use the editor
 
-WordPress used to do this part automatically, so now it's a manual job:
+Go to **zebulonzang.com/editor/**. It's a simple form:
 
-1. Copy an existing post folder that looks the way you want, such as `paperweight-biennale-vi/`, to a new folder name. The new name becomes the web address.
-2. Change the title, text and images in the copy's `index.html`.
-3. Add a link to the new post where people should find it, usually at the top of the matching `category/<name>/index.html`. You can also add it to the **Recent Posts** list in the sidebar of `work/index.html`, `curation/index.html` and `about/index.html`.
+1. Type a title. The web address fills itself in.
+2. Pick where the post should appear: Art, Film, Paperweight Biennale, and so on.
+3. Add text, drag in images (add captions if you like), and paste a Vimeo or YouTube link for video. Use the ↑ ↓ buttons to change the order.
+4. Click **Preview** to see how it will look, then **Publish**.
 
-If you'll be adding work often, it's worth asking Josh about setting up something simpler for new posts.
+The editor shrinks the images, builds the page in the site's design, and adds the post to the top of each category grid and to the **Recent Posts** lists. It publishes everything in one step, and the post is live about a minute later.
+
+The first time you use the editor on a computer, it asks for a **GitHub access key** and shows you how to make one, which takes about two minutes. The key is saved only in that browser. Click **Disconnect this computer** at the bottom of the editor to remove it.
+
+To fix a typo in a post after publishing, edit that post's `index.html` on GitHub (see [Changing text on a page](#changing-text-on-a-page)).
+
+To remove a post, delete its folder on GitHub. Then remove its thumbnail block from the category page (the `<div class="item stalac_box">` … `</div>` that links to it) and its line in the Recent Posts lists.
 
 ## The intro screen
 
