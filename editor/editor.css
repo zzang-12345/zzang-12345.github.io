@@ -105,3 +105,10 @@ button:disabled { opacity: .5; cursor: default; }
   .img-row { flex-direction: column; align-items: stretch; }
   .img-row .thumb { width: 100%; height: 180px; }
 }
+
+.slides { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.slides:empty::before { content: "No images yet"; color: var(--muted); font-size: 13px; padding: 20px 0; }
+.slide { position: relative; }
+.slide img { width: 112px; height: 70px; object-fit: cover; border-radius: 4px; display: block; }
+.slide button { position: absolute; top: 2px; right: 2px; padding: 0 6px; font-size: 14px; line-height: 20px; background: rgba(255,255,255,.9); }
+.block.drop-target { outline: 3px dashed var(--accent); outline-offset: 2px; }

@@ -60,12 +60,13 @@
 
     <fieldset>
       <legend>Project page</legend>
-      <p class="hint">Add text, images and videos in the order you want them on the page. You can also drag
+      <p class="hint">Add text, images, slideshows and videos in the order you want them on the page. Text can go above or below anything; use the ↑ ↓ buttons. You can also drag
         images from your computer anywhere onto this page.</p>
       <ol id="blocks" class="blocks"></ol>
       <div class="add-row">
         <button type="button" data-add="text">+ Text</button>
-        <button type="button" data-add="image">+ Images</button>
+        <button type="button" data-add="image">+ Images (one under another)</button>
+        <button type="button" data-add="slideshow">+ Slideshow (images rotate automatically)</button>
         <button type="button" data-add="video">+ Vimeo / YouTube video</button>
         <input id="file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
       </div>
@@ -119,6 +120,16 @@
         <input type="text" class="caption" placeholder="e.g. *Autopsy* (2019) cyanotype, canvas, steel">
       </label>
     </div>
+  </li>
+</template>
+<template id="tpl-slideshow">
+  <li class="block" data-type="slideshow">
+    <div class="block-head"><span class="kind">Slideshow</span><span class="tools"></span></div>
+    <p class="hint">Shows one image at a time and fades to the next every 4 seconds, with arrows. Every image
+      is cropped from the middle to the same wide shape (8:5). Drag images onto this box, or:</p>
+    <div class="slides"></div>
+    <button type="button" class="slides-add">Add images to this slideshow…</button>
+    <input type="file" class="slides-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
   </li>
 </template>
 <template id="tpl-video">

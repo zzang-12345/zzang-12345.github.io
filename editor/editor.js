@@ -36,6 +36,7 @@
   var TILE_DEFAULT = [1024, 683];
   function tileSize(cat) { return TILE_SIZES[cat] || TILE_DEFAULT; }
   function sizeKey(s) { return s[0] + 'x' + s[1]; }
+  var SLIDE = [1920, 1200];  // slideshow images: 8:5, like the site's existing slideshows
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var token = localStorage.getItem(TOKEN_KEY) || '';
@@ -229,6 +230,23 @@
       (img.caption ? '<figcaption>' + inline(img.caption) + '</figcaption>' : '') + '</figure>';
   }
 
+  // Same markup and settings as the site's existing Cyclone slideshows (standard template).
+  function slideshow(id, slides) {
+    var sid = 'cycloneslider-' + id;
+    return '<div tabindex="0" class="cycloneslider cycloneslider-template-standard cycloneslider-width-responsive" id="' + sid + '" style="max-width:960px">\n' +
+      '<div class="cycloneslider-slides cycle-slideshow" data-cycle-allow-wrap="true" data-cycle-dynamic-height="off" data-cycle-auto-height="960:600"' +
+      ' data-cycle-auto-height-easing="null" data-cycle-auto-height-speed="250" data-cycle-delay="0" data-cycle-easing="" data-cycle-fx="fade"' +
+      ' data-cycle-hide-non-active="true" data-cycle-log="false" data-cycle-next="#' + sid + ' .cycloneslider-next" data-cycle-pager="#' + sid + ' .cycloneslider-pager"' +
+      ' data-cycle-pause-on-hover="true" data-cycle-prev="#' + sid + ' .cycloneslider-prev" data-cycle-slides="&gt; div" data-cycle-speed="1000"' +
+      ' data-cycle-swipe="1" data-cycle-tile-count="7" data-cycle-tile-delay="100" data-cycle-tile-vertical="true" data-cycle-timeout="4000">\n' +
+      slides.map(function (s) {
+        return '<div class="cycloneslider-slide cycloneslider-slide-image"> <img decoding="async" src="' + s.url + '" alt=""> </div>';
+      }).join('\n') +
+      '\n</div>\n<div class="cycloneslider-pager"></div>\n' +
+      '<a href="#" class="cycloneslider-prev"> <span class="arrow"></span> </a>\n' +
+      '<a href="#" class="cycloneslider-next"> <span class="arrow"></span> </a>\n</div>';
+  }
+
   function tile(title, slug, img) {
     return '\n\t\t\t<div class="item stalac_box">\n\t\t\t\t<span class="stalac_box_img">\n\t\t\t\t\t' +
       imgTag(img, 'attachment-large size-large wp-post-image') +
@@ -310,6 +328,20 @@
     del.type = 'button'; del.textContent = 'Remove'; del.onclick = function () { li.remove(); changed(); };
     tools.appendChild(del);
 
+    if (type === 'slideshow') {
+      li._files = [];
+      var input = $('.slides-input', li);
+      $('.slides-add', li).onclick = function () { input.click(); };
+      input.onchange = function () { addSlides(li, input.files); input.value = ''; };
+      li.addEventListener('dragover', function (e) { e.preventDefault(); li.classList.add('drop-target'); });
+      li.addEventListener('dragleave', function () { li.classList.remove('drop-target'); });
+      li.addEventListener('drop', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        li.classList.remove('drop-target'); dragDepth = 0; document.body.classList.remove('dropping');
+        addSlides(li, e.dataTransfer.files);
+      });
+      if (data) addSlides(li, data);
+    }
     if (type === 'image') {
       li._file = data;
       var im = $('.thumb', li);
@@ -331,11 +363,37 @@
     });
   }
 
+  function addSlides(li, files) {
+    Array.prototype.forEach.call(files, function (f) {
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('"' + f.name + '" isn\'t a JPG, PNG or WebP image, so it was skipped.'); return; }
+      li._files.push(f);
+    });
+    renderSlides(li);
+    changed();
+  }
+
+  function renderSlides(li) {
+    var box = $('.slides', li);
+    box.innerHTML = '';
+    li._files.forEach(function (f, i) {
+      var d = document.createElement('div');
+      d.className = 'slide';
+      var im = document.createElement('img');
+      im.src = URL.createObjectURL(f); im.alt = f.name; im.title = f.name;
+      var x = document.createElement('button');
+      x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + f.name);
+      x.onclick = function () { li._files.splice(i, 1); renderSlides(li); changed(); };
+      d.appendChild(im); d.appendChild(x); box.appendChild(d);
+    });
+    $('.kind', li).textContent = 'Slideshow · ' + li._files.length + ' image' + (li._files.length === 1 ? '' : 's');
+  }
+
   function changed() { dirty = true; updateThumb(); }
 
   function firstImageFile() {
-    var li = blocksEl.querySelector('.block[data-type=image]');
-    return li ? li._file : null;
+    var li = blocksEl.querySelector('.block[data-type=image], .block[data-type=slideshow]');
+    if (!li) return null;
+    return li.dataset.type === 'image' ? li._file : (li._files[0] || null);
   }
 
   function updateThumb() {
@@ -360,6 +418,7 @@
       var t = li.dataset.type;
       if (t === 'text') return { type: t, text: $('textarea', li).value };
       if (t === 'image') return { type: t, file: li._file, caption: $('.caption', li).value.trim() };
+      if (t === 'slideshow') return { type: t, files: li._files.slice() };
       return { type: t, url: $('.video-url', li).value.trim() };
     });
     return { title: title, slug: slug, cats: cats, blocks: blocks };
@@ -373,9 +432,10 @@
     if (!p.blocks.length) return 'Add some text, images or a video.';
     for (var i = 0; i < p.blocks.length; i++) {
       var b = p.blocks[i];
+      if (b.type === 'slideshow' && b.files.length < 2) return 'A slideshow needs at least two images.';
       if (b.type === 'video' && !videoEmbed(b.url)) return 'This video link doesn\'t look like Vimeo or YouTube: ' + (b.url || '(empty)');
     }
-    if (!thumbFile && !p.blocks.some(function (b) { return b.type === 'image' || b.type === 'video'; })) {
+    if (!thumbFile && !p.blocks.some(function (b) { return b.type !== 'text'; })) {
       return 'Add at least one image or video, or choose a grid picture. It\'s what shows in the category grid.';
     }
     return null;
@@ -392,7 +452,8 @@
     var n = 0;
     var sizes = {};
     p.cats.forEach(function (c) { sizes[sizeKey(tileSize(c))] = tileSize(c); });
-    var total = jobs.length + 1;
+    var slideshows = p.blocks.filter(function (b) { return b.type === 'slideshow'; });
+    var total = jobs.length + slideshows.reduce(function (s, b) { return s + b.files.length; }, 0) + 1;
     return jobs.reduce(function (pr, job, idx) {
       return pr.then(function () {
         onStep('Preparing images… ' + (++n) + ' of ' + total);
@@ -412,9 +473,25 @@
         });
       });
     }, Promise.resolve()).then(function () {
+      return slideshows.reduce(function (pr, b, si) {
+        b.slides = [];
+        return b.files.reduce(function (pr2, f, i) {
+          return pr2.then(function () {
+            onStep('Preparing images… ' + (++n) + ' of ' + total);
+            return cropTile(f, SLIDE[0], SLIDE[1]).then(function (img) {
+              img.path = dir + p.slug + '-slideshow' + (si + 1) + '-' + String(i + 1).padStart(2, '0') + '.jpg';
+              img.url = urlFor(img.path, img.blob);
+              files.push({ path: img.path, blob: img.blob });
+              b.slides.push(img);
+            });
+          });
+        }, pr);
+      }, Promise.resolve());
+    }).then(function () {
       onStep('Making the grid picture…');
       if (thumbFile) return thumbFile;
-      if (jobs[0]) return jobs[0].file;
+      var first = p.blocks.filter(function (b) { return b.type === 'image' || b.type === 'slideshow'; })[0];
+      if (first) return first.type === 'image' ? first.file : first.files[0];
       return videoThumbnail(firstVideo.url);
     }).then(function (source) {
       return Promise.all(Object.keys(sizes).map(function (k) {
@@ -428,9 +505,11 @@
     }).then(function (tiles) {
       var byKey = {};
       tiles.forEach(function (t) { byKey[t[0]] = t[1]; });
+      var ssCount = 0;
       var content = p.blocks.map(function (b) {
         if (b.type === 'text') return paragraphs(b.text);
         if (b.type === 'image') return figure(b.img);
+        if (b.type === 'slideshow') return slideshow(p.slug + '-' + (++ssCount), b.slides);
         return videoEmbed(b.url);
       }).filter(Boolean).join('\n');
       return { files: files, content: content, tiles: byKey };
@@ -655,6 +734,7 @@
   document.querySelectorAll('[data-add]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (b.dataset.add === 'image') $('#file-input').click();
+      else if (b.dataset.add === 'slideshow') $('.slides-input', addBlock('slideshow')).click();
       else addBlock(b.dataset.add);
     });
   });

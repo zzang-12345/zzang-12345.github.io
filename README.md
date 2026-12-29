@@ -43,7 +43,11 @@ When there's something new to show, like a show, a finished film or a publicatio
 
 1. Type a title. The web address fills itself in.
 2. Pick where the post should appear: Art, Film, Paperweight Biennale, and so on.
-3. Add text, drag in images (add captions if you like), and paste a Vimeo or YouTube link for video. Use the ↑ ↓ buttons to change the order.
+3. Build the page from blocks, in any order. Use the ↑ ↓ buttons to move them:
+   - **Text**: put it above or below anything.
+   - **Images (one under another)**: each image at full width, with an optional caption.
+   - **Slideshow**: several images in one spot that fade from one to the next every 4 seconds, with arrows, like on *Muses and Knick Knacks*. The images are cropped to the same wide 8:5 shape.
+   - **Vimeo / YouTube video**: paste the link.
 4. Click **Preview** to see how it will look, then **Publish**.
 
 Grid pictures are cropped from the middle to one fixed size per category: Film 1024×576, Publications 768×1024, everything else 1024×683. A project with only a video gets its grid picture from the video. The editor shrinks the images, builds the page in the site's design, and adds the post to the top of each category grid and to the **Recent Posts** lists. It publishes everything in one step, and the post is live about a minute later.
