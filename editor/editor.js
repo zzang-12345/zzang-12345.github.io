@@ -31,7 +31,11 @@
   var LARGE = 2048;   // longest side of the full-size image
   var MEDIUM = 1024;  // longest side of the smaller copy used on the page and in the grid
   var JPEG_QUALITY = 0.86;
-  var TILE_W = 1024, TILE_H = 683;  // grid pictures: same 3:2 size as the site's existing tiles
+  // Grid pictures: one fixed size per category, so every tile in a grid matches.
+  var TILE_SIZES = { 'film': [1024, 576], 'publications': [768, 1024] };
+  var TILE_DEFAULT = [1024, 683];
+  function tileSize(cat) { return TILE_SIZES[cat] || TILE_DEFAULT; }
+  function sizeKey(s) { return s[0] + 'x' + s[1]; }
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var token = localStorage.getItem(TOKEN_KEY) || '';
@@ -175,7 +179,7 @@
     return new Promise(function (res, rej) {
       var img = new Image();
       img.onload = function () { res(img); };
-      img.onerror = function () { rej(new Error('"' + file.name + '" could not be read. Use a JPG or PNG image.')); };
+      img.onerror = function () { rej(new Error('"' + (file.name || 'The image') + '" could not be read. Use a JPG or PNG image.')); };
       img.src = URL.createObjectURL(file);
     });
   }
@@ -341,7 +345,9 @@
       p.src = URL.createObjectURL(f); p.hidden = false;
       $('#thumb-label').textContent = thumbFile ? 'Separate grid picture: ' + f.name : 'First image on the page.';
     } else {
-      p.hidden = true; $('#thumb-label').textContent = 'No image yet.';
+      p.hidden = true;
+      $('#thumb-label').textContent = blocksEl.querySelector('.block[data-type=video]') ?
+        'Made from the video\'s picture.' : 'No image yet.';
     }
     $('#thumb-reset').hidden = !thumbFile;
   }
@@ -369,8 +375,8 @@
       var b = p.blocks[i];
       if (b.type === 'video' && !videoEmbed(b.url)) return 'This video link doesn\'t look like Vimeo or YouTube: ' + (b.url || '(empty)');
     }
-    if (!thumbFile && !p.blocks.some(function (b) { return b.type === 'image'; })) {
-      return 'Add at least one image, or choose a grid picture. It\'s what shows in the category grid.';
+    if (!thumbFile && !p.blocks.some(function (b) { return b.type === 'image' || b.type === 'video'; })) {
+      return 'Add at least one image or video, or choose a grid picture. It\'s what shows in the category grid.';
     }
     return null;
   }
@@ -381,9 +387,11 @@
     var dir = 'wp-content/uploads/' + now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/';
     var jobs = [];
     p.blocks.forEach(function (b) { if (b.type === 'image') jobs.push(b); });
-    var tileSource = thumbFile || (jobs[0] && jobs[0].file);
+    var firstVideo = p.blocks.filter(function (b) { return b.type === 'video'; })[0];
     var files = [];
     var n = 0;
+    var sizes = {};
+    p.cats.forEach(function (c) { sizes[sizeKey(tileSize(c))] = tileSize(c); });
     var total = jobs.length + 1;
     return jobs.reduce(function (pr, job, idx) {
       return pr.then(function () {
@@ -404,24 +412,56 @@
         });
       });
     }, Promise.resolve()).then(function () {
-      onStep('Preparing images… ' + total + ' of ' + total);
-      return cropTile(tileSource);
-    }).then(function (tileImg) {
-      tileImg.path = dir + p.slug + '-tile.jpg';
-      tileImg.url = urlFor(tileImg.path, tileImg.blob);
-      files.push({ path: tileImg.path, blob: tileImg.blob });
+      onStep('Making the grid picture…');
+      if (thumbFile) return thumbFile;
+      if (jobs[0]) return jobs[0].file;
+      return videoThumbnail(firstVideo.url);
+    }).then(function (source) {
+      return Promise.all(Object.keys(sizes).map(function (k) {
+        return cropTile(source, sizes[k][0], sizes[k][1]).then(function (img) {
+          img.path = dir + p.slug + '-tile-' + k + '.jpg';
+          img.url = urlFor(img.path, img.blob);
+          files.push({ path: img.path, blob: img.blob });
+          return [k, { large: img, medium: null, alt: '' }];
+        });
+      }));
+    }).then(function (tiles) {
+      var byKey = {};
+      tiles.forEach(function (t) { byKey[t[0]] = t[1]; });
       var content = p.blocks.map(function (b) {
         if (b.type === 'text') return paragraphs(b.text);
         if (b.type === 'image') return figure(b.img);
         return videoEmbed(b.url);
       }).filter(Boolean).join('\n');
-      return { files: files, content: content, thumb: { large: tileImg, medium: null, alt: '' } };
+      return { files: files, content: content, tiles: byKey };
     });
   }
 
-  // Grid picture: always exactly TILE_W x TILE_H (the size of the site's existing tiles),
-  // cropped from the middle of the image whatever its shape.
-  function cropTile(file) {
+  // The poster image of a Vimeo or YouTube video, as a Blob.
+  function videoThumbnail(url) {
+    var m;
+    if ((m = url.match(/youtu(?:\.be\/|be\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/i))) {
+      var id = m[1];
+      return fetch('https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg').then(function (r) {
+        return r.ok ? r.blob() : fetch('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg').then(function (r2) {
+          if (!r2.ok) throw new Error('Couldn\'t get a picture from the YouTube video. Choose a grid picture instead.');
+          return r2.blob();
+        });
+      });
+    }
+    return fetch('https://vimeo.com/api/oembed.json?width=1280&url=' + encodeURIComponent(url)).then(function (r) {
+      if (!r.ok) throw new Error('Couldn\'t get a picture from the Vimeo video (is it private?). Choose a grid picture instead.');
+      return r.json();
+    }).then(function (d) {
+      return fetch(d.thumbnail_url);
+    }).then(function (r) {
+      if (!r.ok) throw new Error('Couldn\'t get a picture from the Vimeo video. Choose a grid picture instead.');
+      return r.blob();
+    });
+  }
+
+  // Grid picture: exactly W x H for its category, cropped from the middle of the image whatever its shape.
+  function cropTile(file, TILE_W, TILE_H) {
     return loadBitmap(file).then(function (bmp) {
       var target = TILE_W / TILE_H, ratio = bmp.width / bmp.height;
       var sw = bmp.width, sh = bmp.height, sx = 0, sy = 0;
@@ -491,7 +531,7 @@
         var path = 'category/' + c + '/index.html';
         return readFile(path, true).then(function (html) {
           if (html === null) return;
-          var out = addToGrid(html, tile(p.title, p.slug, prep.thumb));
+          var out = addToGrid(html, tile(p.title, p.slug, prep.tiles[sizeKey(tileSize(c))]));
           if (out) extra.push({ path: path, text: out });
         });
       });
