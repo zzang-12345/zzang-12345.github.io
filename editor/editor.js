@@ -401,7 +401,7 @@
     var p = $('#thumb-preview');
     if (f) {
       p.src = URL.createObjectURL(f); p.hidden = false;
-      $('#thumb-label').textContent = thumbFile ? 'Separate grid picture: ' + f.name : 'First image on the page.';
+      $('#thumb-label').textContent = thumbFile ? 'Separate cover image: ' + f.name : 'First image on the page.';
     } else {
       p.hidden = true;
       $('#thumb-label').textContent = blocksEl.querySelector('.block[data-type=video]') ?
@@ -436,7 +436,7 @@
       if (b.type === 'video' && !videoEmbed(b.url)) return 'This video link doesn\'t look like Vimeo or YouTube: ' + (b.url || '(empty)');
     }
     if (!thumbFile && !p.blocks.some(function (b) { return b.type !== 'text'; })) {
-      return 'Add at least one image or video, or choose a grid picture. It\'s what shows in the category grid.';
+      return 'Add at least one image or video, or choose a cover image. It\'s what shows in the category grid.';
     }
     return null;
   }
@@ -488,7 +488,7 @@
         }, pr);
       }, Promise.resolve());
     }).then(function () {
-      onStep('Making the grid picture…');
+      onStep('Making the cover image…');
       if (thumbFile) return thumbFile;
       var first = p.blocks.filter(function (b) { return b.type === 'image' || b.type === 'slideshow'; })[0];
       if (first) return first.type === 'image' ? first.file : first.files[0];
@@ -523,23 +523,23 @@
       var id = m[1];
       return fetch('https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg').then(function (r) {
         return r.ok ? r.blob() : fetch('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg').then(function (r2) {
-          if (!r2.ok) throw new Error('Couldn\'t get a picture from the YouTube video. Choose a grid picture instead.');
+          if (!r2.ok) throw new Error('Couldn\'t get a picture from the YouTube video. Choose a cover image instead.');
           return r2.blob();
         });
       });
     }
     return fetch('https://vimeo.com/api/oembed.json?width=1280&url=' + encodeURIComponent(url)).then(function (r) {
-      if (!r.ok) throw new Error('Couldn\'t get a picture from the Vimeo video (is it private?). Choose a grid picture instead.');
+      if (!r.ok) throw new Error('Couldn\'t get a picture from the Vimeo video (is it private?). Choose a cover image instead.');
       return r.json();
     }).then(function (d) {
       return fetch(d.thumbnail_url);
     }).then(function (r) {
-      if (!r.ok) throw new Error('Couldn\'t get a picture from the Vimeo video. Choose a grid picture instead.');
+      if (!r.ok) throw new Error('Couldn\'t get a picture from the Vimeo video. Choose a cover image instead.');
       return r.blob();
     });
   }
 
-  // Grid picture: exactly W x H for its category, cropped from the middle of the image whatever its shape.
+  // Cover image: exactly W x H for its category, cropped from the middle of the image whatever its shape.
   function cropTile(file, TILE_W, TILE_H) {
     return loadBitmap(file).then(function (bmp) {
       var target = TILE_W / TILE_H, ratio = bmp.width / bmp.height;

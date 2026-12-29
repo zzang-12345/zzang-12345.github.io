@@ -50,7 +50,7 @@ When there's something new to show, like a show, a finished film or a publicatio
    - **Vimeo / YouTube video**: paste the link.
 4. Click **Preview** to see how it will look, then **Publish**.
 
-Grid pictures are cropped from the middle to one fixed size per category: Film 1024×576, Publications 768×1024, everything else 1024×683. A project with only a video gets its grid picture from the video. The editor shrinks the images, builds the page in the site's design, and adds the post to the top of each category grid and to the **Recent Posts** lists. It publishes everything in one step, and the post is live about a minute later.
+Cover images (shown in the category grid) are cropped from the middle to one fixed size per category: Film 1024×576, Publications 768×1024, everything else 1024×683. A project with only a video gets its cover image from the video. The editor shrinks the images, builds the page in the site's design, and adds the post to the top of each category grid and to the **Recent Posts** lists. It publishes everything in one step, and the post is live about a minute later.
 
 The first time you use the editor on a computer, it asks for a **GitHub access key** and shows you how to make one, which takes about two minutes. The key is saved only in that browser. Click **Disconnect this computer** at the bottom of the editor to remove it.
 
