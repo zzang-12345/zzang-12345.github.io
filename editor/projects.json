@@ -1,0 +1,668 @@
+{
+ "note": "Kept up to date by the editor. Rebuild with build-tools/make_projects_index.py.",
+ "projects": [
+  {
+   "slug": "paperweight-biennale-vii-guadalajara-mexico",
+   "title": "Paperweight Biennale  VII – Guadalajara Mexico",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2026-10-PW_01-2048x1365.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2026/10/PW_01-2048x1365.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale-vi",
+   "title": "Paperweight Biennale VI",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2026-10-IMG_9716-1024x660.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2026/10/IMG_9716-1024x660.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "a-complete-waste-of-energy-and-time",
+   "title": "A Complete Waste of Energy and Time",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2026-01-KJ8A4924-1536x1024.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2026/01/KJ8A4924-1536x1024.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "low-poly-disaster",
+   "title": "Low Poly Disaster",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2026-01-KJ8A5647_KitchenFire_Front_01-1024x699.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2026/01/KJ8A5647_KitchenFire_Front_01-1024x699.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "words-are-the-problem",
+   "title": "Words Are The Problem",
+   "cats": [
+    "film"
+   ],
+   "coverTiles": {
+    "1024x576": "/wp-content/uploads/tiles/1024x576/2025-02-thumb.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2025/02/thumb.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "forgetting-films",
+   "title": "Forgetting Films",
+   "cats": [
+    "film"
+   ],
+   "coverTiles": {
+    "1024x576": "/wp-content/uploads/tiles/1024x576/2025-01-Promo_05.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2025/01/Promo_05.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "printers-dance",
+   "title": "Printers Dance",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2025-01-2024_09_29-5D4-0230_DRAFT-241020-2048x1365.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2025/01/2024_09_29-5D4-0230_DRAFT-241020-2048x1365.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "machinic-interrupted",
+   "title": "Machinic Interrupted",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2025-01-DSC7209_Edit_04-2048x1356.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2025/01/DSC7209_Edit_04-2048x1356.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "em-space-2",
+   "title": "Em Space",
+   "cats": [
+    "publications"
+   ],
+   "coverTiles": {
+    "768x1024": "/wp-content/uploads/tiles/768x1024/2025-01-IMG_5621-1536x2048.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2025/01/IMG_5621-1536x2048.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale-vi-invite",
+   "title": "Paperweight Biennale VI – Invite",
+   "cats": [
+    "uncategorized"
+   ],
+   "coverTiles": {},
+   "coverSource": null,
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale-v",
+   "title": "Paperweight Biennale V",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2024-03-PaperweightBiennale.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2024/03/PaperweightBiennale.png",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "tomorrows-a-long-way-off",
+   "title": "Tomorrow’s A Long Way Off",
+   "cats": [
+    "film"
+   ],
+   "coverTiles": {
+    "1024x576": "/wp-content/uploads/tiles/1024x576/2023-02-Arctic_TALWO_Poster_WithLaurels-2048x1152.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2023/02/Arctic_TALWO_Poster_WithLaurels-2048x1152.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "single-sentence-publishing-los-angeles",
+   "title": "Single Sentence Publishing – Los Angeles",
+   "cats": [
+    "single-sentence-publishing"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2023-02-SSP_Maiden_2020_Insta_Promo.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2023/02/SSP_Maiden_2020_Insta_Promo.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "gesture-week",
+   "title": "Gesture Week",
+   "cats": [
+    "other"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2023-02-IMG_0852Edit-2048x1991.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2023/02/IMG_0852Edit-2048x1991.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale-iv",
+   "title": "Paperweight Biennale IV",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2021-02-PaperweightBiennaleIV-Invite_Public.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2021/02/PaperweightBiennaleIV-Invite_Public.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "mountain-sides",
+   "title": "Mountain Sides",
+   "cats": [
+    "film"
+   ],
+   "coverTiles": {
+    "1024x576": "/wp-content/uploads/tiles/1024x576/2020-10-MountainSides_WebsiteLogo.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/10/MountainSides_WebsiteLogo.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "you-are-heading-for-a-land-of-sunshine-and-fun",
+   "title": "You are heading for a land of sunshine and fun",
+   "cats": [
+    "publications"
+   ],
+   "coverTiles": {
+    "768x1024": "/wp-content/uploads/tiles/768x1024/2020-07-WalkBook001.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/07/WalkBook001.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "closing",
+   "title": "Closing",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-MCAS_Closing-774x1024.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/MCAS_Closing-774x1024.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "version-sub-rip-sydney-hart",
+   "title": "Version sub rip – Sydney Hart",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-13517582_1013773848718257_444004603612257855_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/13517582_1013773848718257_444004603612257855_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "room-for-all-of-it-katrina-niebergal",
+   "title": "Room for all of it – Katrina Niebergal",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-13173609_979362308826078_6134166195467342391_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/13173609_979362308826078_6134166195467342391_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "golden-flower-stephan-wright",
+   "title": "Golden Flower – Stephan Wright",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-11884704_845652798863697_1066336523361250814_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/11884704_845652798863697_1066336523361250814_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "canada-pavilion-coquitlam-james-linton-murphy",
+   "title": "Canada Pavilion Coquitlam – James Linton Murphy",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-JLMurphy_Promo-1024x683.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/JLMurphy_Promo-1024x683.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "cobla-heidi-kerr",
+   "title": "Cobla – Heidi Kerr",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-10943728_746521775443467_6878446507101447730_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/10943728_746521775443467_6878446507101447730_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "ex-nihilo-nihil-fit-jamie-ward",
+   "title": "Ex Nihilo Nihil Fit – Jamie Ward",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-10517285_687597784669200_913721896376963519_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/10517285_687597784669200_913721896376963519_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "wood-carvings-john-ostenstad",
+   "title": "Wood Carvings – John Ostenstad",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {},
+   "coverSource": null,
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "recent-work-charlie-satterlee",
+   "title": "Recent Work – Charlie Satterlee",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-10286944_618292171599762_3644534876821484002_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/10286944_618292171599762_3644534876821484002_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "appalachian-couture-mandy-mitton",
+   "title": "Appalachian Couture – Mandy Mitton",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-1898832_583202968442016_584012508_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/1898832_583202968442016_584012508_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "utilities-meaghen-buckley",
+   "title": "Utilities – Meaghen Buckley",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-1417520_562440323851614_875153137_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/1417520_562440323851614_875153137_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "here-comes-the-satisfaction-brad-allen",
+   "title": "here comes the satisfaction – Brad Allen",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-1421130_529745097121137_1607219114_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/1421130_529745097121137_1607219114_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "right-now-not-yet-brigitte-lochhead",
+   "title": "Right Now, Not Yet – Brigitte Lochhead",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-1412494_507206829374964_1706747553_o.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/1412494_507206829374964_1706747553_o.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "omnis-festinatio-ex-parte-diaboli-est-zac-cocciolo",
+   "title": "Omnis Festinatio Ex Parte Diaboli Est – Zac Cocciolo",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-Zac_ShowPoster-pdf-791x1024-1.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/Zac_ShowPoster-pdf-791x1024-1.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "bric-a-brac-kellen-deighton",
+   "title": "Bric-a-Brac – Kellen Deighton",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-06-KellenShowPoster_01-791x1024.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/06/KellenShowPoster_01-791x1024.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "lights-measure",
+   "title": "Light’s Measure",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-09-ZangZebulon05OldToolsNewTechnology-1024x683.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/09/ZangZebulon05OldToolsNewTechnology-1024x683.jpg",
+   "home": true,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale-ii",
+   "title": "Paperweight Biennale II",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2020-02-IMG_1989-copy-1024x683.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/02/IMG_1989-copy-1024x683.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "curtains",
+   "title": "Curtains",
+   "cats": [
+    "film"
+   ],
+   "coverTiles": {
+    "1024x576": "/wp-content/uploads/tiles/1024x576/2020-02-Curtains_ForWebsite.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2020/02/Curtains_ForWebsite.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale-iii",
+   "title": "Paperweight Biennale III –",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-11-BBB3689-copy-1024x768.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/11/BBB3689-copy-1024x768.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "flat-photographs",
+   "title": "Flat Photographs",
+   "cats": [
+    "publications"
+   ],
+   "coverTiles": {
+    "768x1024": "/wp-content/uploads/tiles/768x1024/2019-11-Folds_Large_Layout_PG001.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/11/Folds_Large_Layout_PG001.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "distribution",
+   "title": "Distribution",
+   "cats": [
+    "publications"
+   ],
+   "coverTiles": {
+    "768x1024": "/wp-content/uploads/tiles/768x1024/2019-11-Distribution-866x1024.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/11/Distribution-866x1024.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "muses-and-knick-knacks",
+   "title": "Muses and Knick-knacks",
+   "cats": [
+    "other"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-Edit_IMG_6428_Small.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/Edit_IMG_6428_Small.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "coquit",
+   "title": "Coquit",
+   "cats": [
+    "coquit"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-Coquit_InstaLogo_Big.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/Coquit_InstaLogo_Big.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "single-sentence-publishing",
+   "title": "Single Sentence Publishing – Vancouver",
+   "cats": [
+    "single-sentence-publishing"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-SingleSentencePublishing_02-1024x590.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/SingleSentencePublishing_02-1024x590.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "noline-clothing",
+   "title": "noline clothing",
+   "cats": [
+    "projects"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-BlurFashion_02-768x1024.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/BlurFashion_02-768x1024.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "the-0-01-library",
+   "title": "The 0.01 Library",
+   "cats": [
+    "projects"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-8153908.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/8153908.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "maillardville-cultural-appreciation-society",
+   "title": "Maillardville Cultural Appreciation Society",
+   "cats": [
+    "mcas"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-MCASLOGO.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/MCASLOGO.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "n-o-n",
+   "title": "N.O.N.",
+   "cats": [
+    "film"
+   ],
+   "coverTiles": {
+    "1024x576": "/wp-content/uploads/tiles/1024x576/2019-10-NON_Laurels.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/NON_Laurels.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "say-it-all-again-before-you-go",
+   "title": "Say it all again before you go",
+   "cats": [
+    "uncategorized"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-SayItAll_01-1024x683.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/SayItAll_01-1024x683.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "light-time",
+   "title": "Liquid Time",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-10-ZangZebulon04LightTime_0-1024x683.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/10/ZangZebulon04LightTime_0-1024x683.jpg",
+   "home": true,
+   "editorMade": false
+  },
+  {
+   "slug": "too-much-for-words",
+   "title": "Too Much For Words",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-09-DSC01835.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/09/DSC01835.jpg",
+   "home": true,
+   "editorMade": false
+  },
+  {
+   "slug": "autopsy",
+   "title": "Autopsy",
+   "cats": [
+    "art"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-09-DSC01299_Edit-1024x683.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/09/DSC01299_Edit-1024x683.jpg",
+   "home": true,
+   "editorMade": false
+  },
+  {
+   "slug": "paperweight-biennale",
+   "title": "The Paperweight Biennale",
+   "cats": [
+    "paperweight-biennale"
+   ],
+   "coverTiles": {
+    "1024x683": "/wp-content/uploads/tiles/1024x683/2019-02-PaperweightBiennale_PictureforSite.jpg"
+   },
+   "coverSource": "/wp-content/uploads/2019/02/PaperweightBiennale_PictureforSite.jpg",
+   "home": false,
+   "editorMade": false
+  },
+  {
+   "slug": "photo-of-the-day",
+   "title": "Photo Of The Day",
+   "cats": [
+    "projects"
+   ],
+   "coverTiles": {},
+   "coverSource": null,
+   "home": false,
+   "editorMade": false
+  }
+ ],
+ "pages": [
+  {
+   "slug": "about",
+   "title": "About"
+  }
+ ]
+}
