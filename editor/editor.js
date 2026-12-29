@@ -31,6 +31,7 @@
   var LARGE = 2048;   // longest side of the full-size image
   var MEDIUM = 1024;  // longest side of the smaller copy used on the page and in the grid
   var JPEG_QUALITY = 0.86;
+  var TILE_W = 1024, TILE_H = 683;  // grid pictures: same 3:2 size as the site's existing tiles
 
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var token = localStorage.getItem(TOKEN_KEY) || '';
@@ -380,15 +381,15 @@
     var dir = 'wp-content/uploads/' + now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/';
     var jobs = [];
     p.blocks.forEach(function (b) { if (b.type === 'image') jobs.push(b); });
-    var thumbJob = thumbFile ? { file: thumbFile, isThumb: true } : null;
-    if (thumbJob) jobs.push(thumbJob);
+    var tileSource = thumbFile || (jobs[0] && jobs[0].file);
     var files = [];
     var n = 0;
+    var total = jobs.length + 1;
     return jobs.reduce(function (pr, job, idx) {
       return pr.then(function () {
-        onStep('Preparing images… ' + (++n) + ' of ' + jobs.length);
+        onStep('Preparing images… ' + (++n) + ' of ' + total);
         return processImage(job.file).then(function (r) {
-          var base = dir + p.slug + '-' + (job.isThumb ? 'thumb' : String(idx + 1).padStart(2, '0'));
+          var base = dir + p.slug + '-' + String(idx + 1).padStart(2, '0');
           r.large.path = base + '.' + r.ext;
           r.large.url = urlFor(r.large.path, r.large.blob);
           files.push({ path: r.large.path, blob: r.large.blob });
@@ -403,13 +404,39 @@
         });
       });
     }, Promise.resolve()).then(function () {
+      onStep('Preparing images… ' + total + ' of ' + total);
+      return cropTile(tileSource);
+    }).then(function (tileImg) {
+      tileImg.path = dir + p.slug + '-tile.jpg';
+      tileImg.url = urlFor(tileImg.path, tileImg.blob);
+      files.push({ path: tileImg.path, blob: tileImg.blob });
       var content = p.blocks.map(function (b) {
         if (b.type === 'text') return paragraphs(b.text);
         if (b.type === 'image') return figure(b.img);
         return videoEmbed(b.url);
       }).filter(Boolean).join('\n');
-      var thumbImg = thumbJob ? thumbJob.img : p.blocks.filter(function (b) { return b.type === 'image'; })[0].img;
-      return { files: files, content: content, thumb: thumbImg };
+      return { files: files, content: content, thumb: { large: tileImg, medium: null, alt: '' } };
+    });
+  }
+
+  // Grid picture: always exactly TILE_W x TILE_H (the size of the site's existing tiles),
+  // cropped from the middle of the image whatever its shape.
+  function cropTile(file) {
+    return loadBitmap(file).then(function (bmp) {
+      var target = TILE_W / TILE_H, ratio = bmp.width / bmp.height;
+      var sw = bmp.width, sh = bmp.height, sx = 0, sy = 0;
+      if (ratio > target) { sw = Math.round(sh * target); sx = Math.round((bmp.width - sw) / 2); }
+      else { sh = Math.round(sw / target); sy = Math.round((bmp.height - sh) / 2); }
+      var c = document.createElement('canvas');
+      c.width = TILE_W; c.height = TILE_H;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, TILE_W, TILE_H);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(bmp, sx, sy, sw, sh, 0, 0, TILE_W, TILE_H);
+      return new Promise(function (res) {
+        c.toBlob(function (b) { res({ blob: b, w: TILE_W, h: TILE_H }); }, 'image/jpeg', JPEG_QUALITY);
+      });
     });
   }
 
