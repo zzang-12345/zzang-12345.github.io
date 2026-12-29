@@ -39,24 +39,25 @@ Check the website a minute or two later. If the change doesn't show up, refresh 
 
 ## Updating the site: use the editor
 
-Go to **zebulonzang.com/editor/**. It lists every project, newest first, with a search box. From there you can:
+Go to **zebulonzang.com/editor/**. It starts with two choices:
 
-- **Add a new project** (a show, a finished film, a publication): click **＋ Add a new project**.
-- **Edit a project**: click **Edit** next to it. You can change the title, categories, text, captions, images and cover.
-- **Edit the About page**: it's under **Pages**, below the project list.
-- **Delete a project**: open it with **Edit**, scroll to the bottom and click **Delete this project**. To make sure it isn't a slip, it asks you to type DELETE.
+- **Add a new project**: a new show, a finished film, a publication.
+- **Change something that's already there**: this opens the list of pages (About) and every project, newest first, with a search box. Click **Edit** next to the one you want. You can change the title, categories, text, captions, images and cover.
+  - **To delete a project:** open it with **Edit**, scroll to the bottom and click **Delete this project**. To make sure it isn't a slip, it asks you to type DELETE.
+
+After saving, click **Keep editing** to make more changes to the same page.
 
 ### Building a page
 
 1. Type a title. The web address fills itself in.
 2. Pick where the project should appear: Art, Film, Paperweight Biennale, and so on.
-3. Build the page from blocks, in any order. To move a block, drag it by its ⠿ handle or use the ↑ ↓ buttons.
-   - **Text**: put it above or below anything. Write `*word*` for *italics*, `**word**` for **bold**, and `[words](https://link)` for a link. Web addresses and email addresses become links by themselves.
-   - **Images (one under another)**: each image at full width, with an optional caption. You can also add a short description for people who can't see the image. Screen readers and search engines use it.
-   - **Slideshow**: several images in one spot that fade from one to the next every 4 seconds, with arrows, like on *Muses and Knick Knacks*. The images are cropped to the same wide 8:5 shape. Drag the small pictures to change their order, and click × to remove one.
+3. Build the page from blocks, in any order. New blocks go at the bottom. To put one in the middle, click **＋ Add here** between two blocks. To move a block, drag it by its ⠿ handle or use the ↑ ↓ buttons.
+   - **Text**: put it above or below anything. Select some words and click **B** (bold), **I** (italics) or **Link**. Web addresses and email addresses become links by themselves.
+   - **Images (one under another)**: each image at full width. Click **+ Add a caption** to write one under it. Click **+ Add a description** to describe the picture for people who can't see it. Screen readers and search engines use the description.
+   - **Slideshow**: several images in one spot that fade from one to the next every 4 seconds, with arrows, like on *Muses and Knick Knacks*. Choose a **shape**: Wide (8:5), Square, Tall (4:5, good for portrait artworks), or Whole images (nothing cropped, white edges where needed). Drag the small pictures to change their order, and click × to remove one.
    - **Vimeo / YouTube video**: paste the link.
    - **Kept as it is**: older pages have a few parts the editor can't take apart, such as galleries and special layouts. They show as grey boxes and stay exactly as they were. You can move them or remove them, but not change what's inside.
-4. You can drag images from your computer anywhere onto the page.
+4. You can drag images from your computer anywhere onto the page. Use JPG, PNG, GIF or WebP. **iPhone photos** are often in Apple's HEIC format, which most browsers can't open. If the editor says so, save the photo as a JPG first. To make the iPhone take JPGs from now on: **Settings → Camera → Formats → Most Compatible**.
 5. Click **Preview** to see how it will look, then **Publish** (or **Save changes** when editing).
 
 ### The cover image

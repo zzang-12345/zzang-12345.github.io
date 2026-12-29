@@ -99,10 +99,13 @@
   }
 
   // Same markup and settings as the site's existing Cyclone slideshows (standard template).
-  function slideshow(id, urls) {
-    var sid = 'cycloneslider-' + id;
-    return '<div tabindex="0" class="cycloneslider cycloneslider-template-standard cycloneslider-width-responsive" id="' + sid + '" style="max-width:960px">\n' +
-      '<div class="cycloneslider-slides cycle-slideshow" data-cycle-allow-wrap="true" data-cycle-dynamic-height="off" data-cycle-auto-height="960:600"' +
+  // shape: a key of ZZ.config.slideShapes (default 'wide').
+  function slideshow(id, urls, shape) {
+    var sid = 'cycloneslider-' + id, name = shape && ZZ.config.slideShapes[shape] ? shape : 'wide';
+    var sh = ZZ.config.slideShapes[name], wpx = sh.width, hpx = Math.round(sh.width * sh.size[1] / sh.size[0]);
+    return '<div tabindex="0" class="cycloneslider cycloneslider-template-standard cycloneslider-width-responsive" id="' + sid + '" style="max-width:' + wpx + 'px"' +
+      (name !== 'wide' ? ' data-zz-shape="' + name + '"' : '') + '>\n' +
+      '<div class="cycloneslider-slides cycle-slideshow" data-cycle-allow-wrap="true" data-cycle-dynamic-height="off" data-cycle-auto-height="' + wpx + ':' + hpx + '"' +
       ' data-cycle-auto-height-easing="null" data-cycle-auto-height-speed="250" data-cycle-delay="0" data-cycle-easing="" data-cycle-fx="fade"' +
       ' data-cycle-hide-non-active="true" data-cycle-log="false" data-cycle-next="#' + sid + ' .cycloneslider-next" data-cycle-pager="#' + sid + ' .cycloneslider-pager"' +
       ' data-cycle-pause-on-hover="true" data-cycle-prev="#' + sid + ' .cycloneslider-prev" data-cycle-slides="&gt; div" data-cycle-speed="1000"' +
@@ -135,7 +138,7 @@
   function sig(b) {
     if (b.type === 'text') return b.text;
     if (b.type === 'image') return JSON.stringify([b.url, b.caption, b.alt]);
-    if (b.type === 'slideshow') return JSON.stringify(b.items.map(function (i) { return i.url || '(new)'; }));
+    if (b.type === 'slideshow') return JSON.stringify([b.shape || 'wide'].concat(b.items.map(function (i) { return i.url || '(new)'; })));
     if (b.type === 'video') return b.url;
     return b.html;
   }
@@ -186,7 +189,8 @@
       }
       if (tag === 'DIV' && cls.contains('cycloneslider')) {
         var items = Array.prototype.map.call(el.querySelectorAll('.cycloneslider-slide img'), function (i) { return { url: i.getAttribute('src') }; });
-        if (items.length) { push({ type: 'slideshow', items: items, orig: el.outerHTML }); return; }
+        var shape = el.getAttribute('data-zz-shape') || 'wide';
+        if (items.length) { push({ type: 'slideshow', items: items, shape: shape, origShape: shape, orig: el.outerHTML }); return; }
       }
       if (tag === 'FIGURE' && cls.contains('wp-block-embed')) {
         var f = el.querySelector('iframe');

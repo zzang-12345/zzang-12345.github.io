@@ -156,9 +156,51 @@ button:disabled { opacity: .5; cursor: default; }
 }
 .foot { text-align: center; }
 
+/* Start screen: two choices */
+.start-title { margin: 8px 0 18px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.choice { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 2px solid var(--line); border-radius: 12px;
+  padding: 28px 26px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.choice:hover, .choice:focus { border-color: var(--accent); transform: translateY(-2px); }
+.choice-icon { font-size: 34px; line-height: 1; }
+.choice-name { font-size: 22px; font-weight: 700; }
+.choice-text { color: var(--muted); }
+#view-change h2 { margin-top: 0; }
+
+/* Small text-style buttons */
+.link-button { background: none; border: 0; padding: 2px 0; color: #1a5fd0; font-size: 14px; cursor: pointer; }
+.link-button:hover { text-decoration: underline; background: none; }
+
+/* Text formatting buttons */
+.fmt { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+.fmt button { padding: 2px 10px; font-size: 14px; min-width: 34px; }
+
+/* Image blocks: compact, fields open on request */
+.block[data-type=image] .img-row { align-items: center; }
+.block[data-type=image] .thumb { width: 96px; height: 64px; }
+.block[data-type=image] label { margin-bottom: 6px; }
+.mini { display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* Adding blocks in the middle */
+.insert-here { display: block; width: 100%; margin: -4px 0 6px; padding: 2px 0; background: none; border: 1px dashed transparent;
+  color: var(--muted); font-size: 13px; text-align: center; cursor: pointer; border-radius: 6px; }
+.insert-here:hover, .insert-here:focus { border-color: var(--line); color: var(--ink, #111); background: #fff; }
+.add-here-label, #add-cancel { display: none; }
+.add-row.placed { border: 2px dashed var(--accent); border-radius: 8px; padding: 10px; margin: 0 0 10px; align-items: center; background: #fff; }
+.add-row.placed .add-here-label, .add-row.placed #add-cancel { display: inline-block; }
+.add-here-label { font-weight: 700; margin-right: 4px; }
+
+/* Slideshow shapes: thumbnails match the chosen shape */
+.shape-field { max-width: 520px; }
+.slides.shape-square img { width: 84px; height: 84px; }
+.slides.shape-tall img { width: 72px; height: 90px; }
+.slides.shape-whole img { object-fit: contain; background: #fff; border: 1px solid var(--line); }
+
 @media (max-width: 600px) {
-  .img-row { flex-direction: column; align-items: stretch; }
-  .img-row .thumb { width: 100%; height: 180px; }
+  .top .who { display: none; }
+  .choices { grid-template-columns: 1fr; }
+  .choice { padding: 20px; }
+  .block[data-type=image] .img-row { flex-direction: row; align-items: center; }
   .project-list li { flex-wrap: wrap; }
   .project-list .acts { width: 100%; justify-content: flex-start; }
 }

@@ -37,29 +37,46 @@
     <p class="small">The key is saved only in this browser on this computer. Don't connect on shared computers.</p>
   </section>
 
-  <!-- List of projects -->
+  <!-- Start: two choices -->
   <section id="view-home" class="view" hidden>
-    <div class="row between">
-      <h1>Projects</h1>
-      <a class="button primary" href="#/new">＋ Add a new project</a>
-    </div>
     <div id="drafts" class="card notice" hidden></div>
-    <div class="card">
-      <label class="search">Find a project
-        <input id="search" type="search" placeholder="Type part of a title or category…" autocomplete="off">
-      </label>
-      <p id="home-msg" class="msg" role="status"></p>
-      <ul id="project-list" class="project-list"></ul>
+    <p id="home-msg" class="msg" role="status"></p>
+    <h1 class="start-title">What would you like to do?</h1>
+    <div class="choices">
+      <a class="choice" href="#/new">
+        <span class="choice-icon">＋</span>
+        <span class="choice-name">Add a new project</span>
+        <span class="choice-text">A new show, a finished film, a publication. It gets its own page and a picture in the grid.</span>
+      </a>
+      <a class="choice" href="#/change">
+        <span class="choice-icon">✎</span>
+        <span class="choice-name">Change something that's already there</span>
+        <span class="choice-text">Fix a typo, swap a picture, update the About page, or remove a project.</span>
+      </a>
     </div>
+  </section>
+
+  <!-- Choose what to change -->
+  <section id="view-change" class="view" hidden>
+    <p class="back"><a href="#/">← Start</a></p>
+    <h1>Change something that's already there</h1>
+    <p id="change-msg" class="msg" role="status"></p>
     <div class="card">
       <h2>Pages</h2>
       <ul id="page-list" class="project-list"></ul>
+    </div>
+    <div class="card">
+      <h2>Projects</h2>
+      <label class="search">Find a project
+        <input id="search" type="search" placeholder="Type part of a title or category…" autocomplete="off">
+      </label>
+      <ul id="project-list" class="project-list"></ul>
     </div>
   </section>
 
   <!-- Add / edit form -->
   <form id="view-form" class="card view" hidden novalidate>
-    <p class="back"><a href="#/">← All projects</a></p>
+    <p class="back"><a id="back-link" href="#/">← Start</a></p>
     <h1 id="form-heading">Add a new project</h1>
     <p id="form-intro" class="hint">A new show, a finished film, a publication: anything that gets its own page on the site.</p>
     <div id="draft-banner" class="notice" hidden></div>
@@ -81,15 +98,18 @@
 
     <fieldset>
       <legend>Page</legend>
-      <p class="hint">Build the page from blocks. Text can go above or below anything. Drag the ⠿ handle (or use ↑ ↓) to
-        change the order. You can also drag images from your computer anywhere onto this page.</p>
+      <p class="hint">Build the page from blocks. Text can go above or below anything. To put a new block in the middle, click
+        <b>＋ Add here</b> between two blocks. Drag the ⠿ handle (or use ↑ ↓) to change the order. You can also drag images
+        from your computer anywhere onto this page.</p>
       <ol id="blocks" class="blocks"></ol>
-      <div class="add-row">
+      <div class="add-row" id="add-row">
+        <span class="add-here-label">Add here:</span>
         <button type="button" data-add="text">+ Text</button>
         <button type="button" data-add="image">+ Images (one under another)</button>
         <button type="button" data-add="slideshow">+ Slideshow (images rotate automatically)</button>
         <button type="button" data-add="video">+ Vimeo / YouTube video</button>
-        <input id="file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple hidden>
+        <button type="button" id="add-cancel" class="link-button">Cancel</button>
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
       </div>
     </fieldset>
 
@@ -108,7 +128,7 @@
             <button type="button" id="cover-from-page">Choose from this page…</button>
             <button type="button" id="cover-upload">Upload a different image…</button>
             <button type="button" id="cover-auto" hidden>Use the first image (automatic)</button>
-            <input id="cover-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            <input id="cover-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden>
           </div>
           <div id="cover-pick" class="cover-pick" hidden></div>
           <fieldset class="fit">
@@ -152,7 +172,13 @@
 <template id="tpl-text">
   <li class="block" data-type="text">
     <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Text</span><span class="tools"></span></div>
-    <textarea rows="6" placeholder="Write here. Leave an empty line between paragraphs.&#10;*italic*   **bold**   [link text](https://…)   Web addresses become links."></textarea>
+    <div class="fmt">
+      <button type="button" data-fmt="b" title="Bold: select words, then click"><b>B</b></button>
+      <button type="button" data-fmt="i" title="Italics: select words, then click"><i>I</i></button>
+      <button type="button" data-fmt="link" title="Link: select words, then click">Link</button>
+      <span class="hint inline">Select some words, then click. Web and email addresses become links by themselves.</span>
+    </div>
+    <textarea rows="6" placeholder="Write here. Leave an empty line between paragraphs."></textarea>
   </li>
 </template>
 <template id="tpl-image">
@@ -161,12 +187,16 @@
     <div class="img-row">
       <img class="thumb" alt="">
       <div class="grow">
-        <label>Caption (optional)
+        <label class="cap-field" hidden>Caption
           <input type="text" class="caption" placeholder="e.g. *Autopsy* (2019) cyanotype, canvas, steel">
         </label>
-        <label>Description for people who can't see the image (optional)
+        <label class="alt-field" hidden>Description for people who can't see the image
           <input type="text" class="alt" placeholder="e.g. Blue cyanotype prints hanging in a white gallery">
         </label>
+        <div class="mini">
+          <button type="button" class="link-button show-cap">+ Add a caption</button>
+          <button type="button" class="link-button show-alt">+ Add a description</button>
+        </div>
       </div>
     </div>
   </li>
@@ -174,11 +204,19 @@
 <template id="tpl-slideshow">
   <li class="block" data-type="slideshow">
     <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Slideshow</span><span class="tools"></span></div>
-    <p class="hint">One image at a time, fading to the next every 4 seconds, with arrows. Every image is cropped from the
-      middle to the same wide shape (8:5). Drag images onto this box; drag the small pictures to reorder them.</p>
+    <p class="hint">One image at a time, fading to the next every 4 seconds, with arrows. Drag images onto this box;
+      drag the small pictures to reorder them.</p>
+    <label class="shape-field">Shape
+      <select class="ss-shape">
+        <option value="wide">Wide (8:5), cropped from the middle</option>
+        <option value="square">Square, cropped from the middle</option>
+        <option value="tall">Tall (4:5), cropped from the middle, good for portrait artworks</option>
+        <option value="whole">Whole images, nothing cropped (white edges where needed)</option>
+      </select>
+    </label>
     <div class="slides"></div>
     <button type="button" class="slides-add">Add images to this slideshow…</button>
-    <input type="file" class="slides-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <input type="file" class="slides-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
   </li>
 </template>
 <template id="tpl-video">

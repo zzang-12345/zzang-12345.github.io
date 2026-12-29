@@ -19,6 +19,13 @@ ZZ.config = {
   tileDefault: [1024, 683],
 
   slide: [1920, 1200],     // slideshow images (8:5, like the site's existing slideshows)
+  // Slideshow shapes. size = the saved image; width = how wide the slideshow shows on the page.
+  slideShapes: {
+    wide:   { size: [1920, 1200], fit: 'crop',    width: 960 },   // like the site's existing slideshows
+    square: { size: [1440, 1440], fit: 'crop',    width: 720 },
+    tall:   { size: [1200, 1500], fit: 'crop',    width: 640 },
+    whole:  { size: [1920, 1200], fit: 'contain', width: 960 }
+  },
   large: 2048,             // longest side of a full-size image
   medium: 1024,            // longest side of the copy shown on the page
   homeImage: 2560,         // longest side of a homepage slideshow image

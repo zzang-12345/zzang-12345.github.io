@@ -30,6 +30,7 @@
     var h = location.hash.replace(/^#\/?/, '');
     try {
       if (h === 'new') await openNew();
+      else if (h === 'change') await openChange();
       else if (h.indexOf('edit/') === 0) await openEdit(decodeURIComponent(h.slice(5)));
       else if (h.indexOf('page/') === 0) await openPage(decodeURIComponent(h.slice(5)));
       else await openHome();
@@ -39,6 +40,13 @@
     }
   }
   window.addEventListener('hashchange', route);
+  // A link to the page you're already on (e.g. "Keep editing") reopens it fresh.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-reopen]');
+    if (!a) return;
+    e.preventDefault();
+    if (location.hash === a.getAttribute('href')) route(); else location.hash = a.getAttribute('href');
+  });
 
   /* ================= Connect ================= */
 
@@ -76,19 +84,30 @@
 
   /* ================= Project list ================= */
 
-  function homeMsg(text, kind) { var m = $('#home-msg'); m.className = 'msg ' + (kind || ''); m.textContent = text || ''; }
+  function homeMsg(text, kind) {
+    ['#home-msg', '#change-msg'].forEach(function (id) { var m = $(id); m.className = 'msg ' + (kind || ''); m.textContent = text || ''; });
+  }
 
   async function loadIndex() { index = await gh.readJSON(C.indexPath); return index; }
 
+  // The start screen: two big choices, plus any unpublished work.
   async function openHome() {
     show('view-home');
-    if (!index) homeMsg('Loading projects…');
-    await loadIndex();
     homeMsg(sessionStorage.getItem('zz-flash') || '', 'ok');
     sessionStorage.removeItem('zz-flash');
-    renderList();
-    renderPages();
     renderDrafts();
+    if (!index) loadIndex().catch(function () {});
+  }
+
+  // The list of pages and projects to change.
+  async function openChange() {
+    show('view-change');
+    if (!index) homeMsg('Loading projects…');
+    await loadIndex();
+    homeMsg('');
+    renderPages();
+    renderList();
+    if (window.innerWidth > 600) $('#search').focus();   // no pop-up keyboard on phones
   }
 
   function coverThumb(p) {
@@ -169,6 +188,7 @@
   /* ================= Opening the form ================= */
 
   function resetForm() {
+    resetAddRow();
     blocksEl.innerHTML = '';
     $('#title').value = ''; $('#slug').value = '';
     $('#slug').readOnly = false; slugTouched = false;
@@ -189,6 +209,7 @@
     resetForm();
     mode = 'new'; current = null; originalHtml = null; draftKey = 'new';
     $('#form-heading').textContent = 'Add a new project';
+    backLink('#/', '← Start');
     $('#form-intro').hidden = false;
     $('#slug-hint').textContent = 'Filled in from the title. Lowercase letters, numbers and dashes only.';
     $('#danger').hidden = true;
@@ -206,9 +227,10 @@
     show('view-form');
     resetForm();
     $('#form-heading').textContent = 'Loading…';
+    backLink('#/change', '← Back to the list');
     await loadIndex();
     current = index.projects.filter(function (p) { return p.slug === slug; })[0];
-    if (!current) { location.hash = '#/'; return; }
+    if (!current) { location.hash = '#/change'; return; }
     mode = 'edit'; draftKey = 'edit:' + slug;
     originalHtml = await gh.read(slug + '/index.html');
     $('#form-heading').textContent = 'Edit: ' + current.title;
@@ -236,9 +258,10 @@
     loading = true;
     show('view-form');
     resetForm();
+    backLink('#/change', '← Back to the list');
     await loadIndex();
     current = (index.pages || []).filter(function (p) { return p.slug === slug; })[0];
-    if (!current) { location.hash = '#/'; return; }
+    if (!current) { location.hash = '#/change'; return; }
     mode = 'page'; draftKey = 'page:' + slug;
     originalHtml = await gh.read(slug + '/index.html');
     $('#form-heading').textContent = 'Edit page: ' + current.title;
@@ -250,6 +273,8 @@
     loading = false;
     await offerDraft();
   }
+
+  function backLink(href, text) { var a = $('#back-link'); a.href = href; a.textContent = text; }
 
   /* ================= Drafts ================= */
 
@@ -309,8 +334,8 @@
       var btn = document.createElement('button');
       btn.type = 'button'; btn.textContent = t[0]; btn.title = t[1]; btn.setAttribute('aria-label', t[1]);
       btn.onclick = function () {
-        var sib = t[2] < 0 ? li.previousElementSibling : li.nextElementSibling;
-        if (sib) blocksEl.insertBefore(li, t[2] < 0 ? sib : sib.nextElementSibling);
+        var lis = $$('#blocks > li'), i = lis.indexOf(li), sib = lis[i + t[2]];
+        if (sib) blocksEl.insertBefore(li, t[2] < 0 ? sib : sib.nextSibling);
         changed();
       };
       tools.appendChild(btn);
@@ -324,19 +349,20 @@
     tools.appendChild(del);
     setupBlockDrag(li);
 
-    if (type === 'text') $('textarea', li).value = b.text || '';
+    if (type === 'text') { $('textarea', li).value = b.text || ''; setupFormatting(li); }
     if (type === 'image') {
       var im = $('.thumb', li);
       im.src = b.file ? URL.createObjectURL(b.file) : b.url;
       $('.kind', li).textContent = 'Image' + (b.file && b.file.name ? ' · ' + b.file.name : '');
       $('.caption', li).value = b.caption || '';
       $('.alt', li).value = b.alt || '';
+      setupImageFields(li);
     }
     if (type === 'video') $('.video-url', li).value = b.url || '';
     if (type === 'html') $('.html-label', li).textContent = b.label || 'Content from the old site';
     if (type === 'slideshow') setupSlideshow(li);
 
-    blocksEl.appendChild(li);
+    blocksEl.insertBefore(li, insertAt && insertAt.parentNode === blocksEl ? insertAt : null);
     if (!loading && (type === 'text' || type === 'video')) $('textarea, input', li).focus();
     changed();
     return li;
@@ -348,14 +374,75 @@
       if (b.type === 'text') b.text = $('textarea', li).value;
       if (b.type === 'image') { b.caption = $('.caption', li).value.trim(); b.alt = $('.alt', li).value.trim(); }
       if (b.type === 'video') b.url = $('.video-url', li).value.trim();
+      if (b.type === 'slideshow') b.shape = $('.ss-shape', li).value;
       return b;
     });
   }
 
-  function addImages(files) {
-    Array.prototype.forEach.call(files, function (f) {
-      if (/^image\/(jpeg|png|gif|webp)$/.test(f.type)) addBlock('image', { file: f, caption: '', alt: '' });
-      else alert('"' + f.name + '" isn\'t a JPG, PNG, GIF or WebP image, so it was skipped.');
+  async function addImages(files) {
+    var list = Array.prototype.slice.call(files);
+    for (var i = 0; i < list.length; i++) {
+      if (await usableImage(list[i], true)) addBlock('image', { file: list[i], caption: '', alt: '' });
+    }
+    resetAddRow();
+  }
+
+  // Can the browser use this picture? Explains in plain words when it can't.
+  async function usableImage(f, gifOk) {
+    var t = (f.type || '').toLowerCase(), name = f.name || 'That file';
+    if (/^image\/(jpeg|png|webp)$/.test(t) || (gifOk && t === 'image/gif')) return true;
+    var heic = /^image\/hei[cf]/.test(t) || /\.hei[cf]$/i.test(name);
+    if (heic) {
+      try { await IM.load(f); return true; } catch (e) { /* this browser can't open HEIC */ }
+      alert('"' + name + '" is an iPhone photo in Apple\'s HEIC format, which this browser can\'t open.\n\n' +
+        'Easy fixes:\n' +
+        '• On a Mac: open it in Preview, then File → Export… → JPEG.\n' +
+        '• On Windows: open it in Photos, then ⋯ → Save as → JPG.\n' +
+        '• For the future, on the iPhone: Settings → Camera → Formats → Most Compatible. New photos are then JPGs.');
+      return false;
+    }
+    alert('"' + name + '" isn\'t a picture the editor can use. Use JPG, PNG' + (gifOk ? ', GIF' : '') + ' or WebP images.');
+    return false;
+  }
+
+  /* ----- Text formatting buttons ----- */
+  function setupFormatting(li) {
+    var ta = $('textarea', li);
+    $$('[data-fmt]', li).forEach(function (btn) {
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the selection
+      btn.addEventListener('click', function () {
+        var a = ta.selectionStart, z = ta.selectionEnd, sel = ta.value.slice(a, z), kind = btn.dataset.fmt;
+        var lead = sel.match(/^\s*/)[0], trail = sel.match(/\s*$/)[0], word = sel.trim();
+        var out;
+        if (kind === 'link') {
+          var url = prompt('Link to which web address?', 'https://');
+          if (!url || url === 'https://') return;
+          if (!/^(https?:|mailto:|\/)/.test(url)) url = (/@/.test(url) ? 'mailto:' : 'https://') + url;
+          word = word || 'link text';
+          out = '[' + word + '](' + url + ')';
+        } else {
+          var mark = kind === 'b' ? '**' : '*';
+          word = word || (kind === 'b' ? 'bold text' : 'italic text');
+          out = mark + word + mark;
+        }
+        ta.focus();
+        ta.setRangeText(lead + out + trail, a, z, 'end');
+        if (!sel.trim()) {   // select the placeholder words so typing replaces them
+          var start = a + lead.length + (kind === 'link' ? 1 : (kind === 'b' ? 2 : 1));
+          ta.setSelectionRange(start, start + word.length);
+        }
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+  }
+
+  /* ----- Image caption and description: shown when there is one, or on request ----- */
+  function setupImageFields(li) {
+    [['caption', '.cap-field', '.show-cap'], ['alt', '.alt-field', '.show-alt']].forEach(function (f) {
+      var field = $(f[1], li), link = $(f[2], li), input = $('.' + f[0], li);
+      function open(v) { field.hidden = !v; link.hidden = v; }
+      open(!!input.value);
+      link.onclick = function () { open(true); input.focus(); };
     });
   }
 
@@ -363,7 +450,9 @@
   function setupSlideshow(li) {
     var b = li._b;
     b.items = b.items || [];
-    var input = $('.slides-input', li);
+    var input = $('.slides-input', li), shapeSel = $('.ss-shape', li);
+    shapeSel.value = b.shape || 'wide';
+    shapeSel.onchange = function () { b.shape = shapeSel.value; renderSlides(li); changed(); };
     $('.slides-add', li).onclick = function () { input.click(); };
     input.onchange = function () { addSlides(li, input.files); input.value = ''; };
     li.addEventListener('dragover', function (e) { if (isFileDrag(e)) { e.preventDefault(); li.classList.add('drop-target'); } });
@@ -377,11 +466,9 @@
     renderSlides(li);
   }
 
-  function addSlides(li, files) {
-    Array.prototype.forEach.call(files, function (f) {
-      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { alert('"' + f.name + '" isn\'t a JPG, PNG or WebP image, so it was skipped.'); return; }
-      li._b.items.push({ file: f });
-    });
+  async function addSlides(li, files) {
+    var list = Array.prototype.slice.call(files);
+    for (var i = 0; i < list.length; i++) if (await usableImage(list[i], false)) li._b.items.push({ file: list[i] });
     renderSlides(li);
     changed();
   }
@@ -389,6 +476,7 @@
   function renderSlides(li) {
     var box = $('.slides', li), items = li._b.items;
     box.innerHTML = '';
+    box.className = 'slides shape-' + (li._b.shape || 'wide');
     items.forEach(function (item) {
       var d = document.createElement('div');
       d.className = 'slide'; d.draggable = true; d._item = item;
@@ -592,8 +680,9 @@
     box.hidden = false;
   });
   $('#cover-upload').addEventListener('click', function () { $('#cover-input').click(); });
-  $('#cover-input').addEventListener('change', function () {
+  $('#cover-input').addEventListener('change', async function () {
     var f = this.files[0];
+    if (f && !(await usableImage(f, false))) f = null;
     if (f) { cover.source = f; cover.auto = false; cover.changed = true; cover.focus = { x: 0.5, y: 0.5 }; refreshCover(); scheduleSave(); }
     this.value = '';
   });
@@ -627,14 +716,49 @@
   });
   $('#view-form').addEventListener('change', function (e) { if (e.target.closest('#cats')) refreshCover(); });
 
-  function changed() { refreshCover(); scheduleSave(); }
+  function changed() { renderInsertPoints(); refreshCover(); scheduleSave(); }
+
+  /* ----- "＋ Add here" between blocks ----- */
+  var insertAt = null;   // the block new blocks go in front of (null = at the end)
+  var addRow = $('#add-row'), addRowHome = addRow.parentNode;
+
+  function renderInsertPoints() {
+    $$('#blocks > .insert-here').forEach(function (b) { b.remove(); });
+    var lis = $$('#blocks > li');
+    lis.forEach(function (li, i) {
+      if (i === 0 && lis.length < 2) return;        // nothing to put it between
+      if (insertAt === li) return;                   // the add buttons are already here
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'insert-here'; b.textContent = '＋ Add here';
+      b.onclick = function () { placeAddRow(li); };
+      blocksEl.insertBefore(b, li);
+    });
+  }
+
+  function placeAddRow(li) {
+    insertAt = li;
+    blocksEl.insertBefore(addRow, li);
+    addRow.classList.add('placed');
+    renderInsertPoints();
+    addRow.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function resetAddRow() {
+    if (!insertAt) return;
+    insertAt = null;
+    addRow.classList.remove('placed');
+    addRowHome.appendChild(addRow);
+    renderInsertPoints();
+  }
+  $('#add-cancel').addEventListener('click', resetAddRow);
 
   $$('[data-add]').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = b.dataset.add;
-      if (t === 'image') $('#file-input').click();
-      else if (t === 'slideshow') $('.slides-input', addBlock('slideshow', { items: [] })).click();
+      if (t === 'image') { $('#file-input').click(); return; }   // resetAddRow happens once the images are in
+      if (t === 'slideshow') $('.slides-input', addBlock('slideshow', { items: [] })).click();
       else addBlock(t);
+      resetAddRow();
     });
   });
   $('#file-input').addEventListener('change', function () { addImages(this.files); this.value = ''; });
@@ -675,7 +799,7 @@
     var total = 0, done = 0;
     blocks.forEach(function (b) {
       if (b.type === 'image' && b.file) total++;
-      if (b.type === 'slideshow') b.items.forEach(function (i) { if (i.file) total++; });
+      if (b.type === 'slideshow') b.items.forEach(function (i) { if (i.file || (b.shape || 'wide') !== (b.origShape || 'wide')) total++; });
     });
     function tick() { ctx.step('Preparing images… ' + (++done) + ' of ' + total); }
     function save(path, blob) { ctx.files.push({ path: path, blob: blob }); return ctx.urlFor(path, blob); }
@@ -702,14 +826,15 @@
         var urls = [];
         for (var j = 0; j < b.items.length; j++) {
           var it = b.items[j];
-          if (it.url) { urls.push(it.url); continue; }
+          var shape = C.slideShapes[b.shape] ? b.shape : 'wide', sh = C.slideShapes[shape];
+          if (it.url && shape === (b.origShape || 'wide')) { urls.push(it.url); continue; }   // already this shape
           tick();
-          var s = await IM.fitTo(it.file, C.slide[0], C.slide[1], { fit: 'crop' });
+          var s = await IM.fitTo(it.file || it.url, sh.size[0], sh.size[1], { fit: sh.fit });
           var u = save(base + '-slide-' + String(++slideN).padStart(2, '0') + '.jpg', s.blob);
           ctx.uploaded.set(it.file, u);
           urls.push(u);
         }
-        out.push(K.slideshow(ctx.slug + '-' + ctx.stamp + '-' + (++ssN), urls));
+        out.push(K.slideshow(ctx.slug + '-' + ctx.stamp + '-' + (++ssN), urls, b.shape));
       }
     }
     return out.filter(Boolean).join('\n');
@@ -897,13 +1022,22 @@
       }
 
       var changes = ctx.files.concat(S.changes());
+      var real = changes.filter(function (c) { return c.path !== C.indexPath; });
+      if (mode !== 'new' && !real.length) {
+        await D.remove(draftKey);
+        progress('Nothing has changed, so there was nothing to save.<br><a href="#/">← Back to the start</a>', 'ok', true);
+        busy = false;
+        $('#publish-btn').disabled = false;
+        return;
+      }
       await gh.commit(changes, message, progress);
       await D.remove(draftKey);
       index = null;
       var url = location.origin + '/' + slug + '/';
       progress((mode === 'new' ? 'Published! ' : 'Saved! ') + 'It will be live in about a minute at <a href="' + url + '" target="_blank" rel="noopener">' + K.esc(url) + '</a>.' +
         '<br><span id="live-check">' + (mode === 'new' ? 'Checking…' : 'Refresh that page in a minute to see the changes.') + '</span>' +
-        '<br><a href="#/">← Back to all projects</a>', 'ok', true);
+        '<br><a href="' + (mode === 'page' ? '#/page/' : '#/edit/') + encodeURIComponent(slug) + '" data-reopen>Keep editing this ' + (mode === 'page' ? 'page' : 'project') + '</a>' +
+        ' &nbsp;·&nbsp; <a href="#/">← Back to the start</a>', 'ok', true);
       $('#publish-btn').textContent = mode === 'new' ? 'Published ✓' : 'Saved ✓';
       if (mode === 'new') waitForLive(url);
       busy = false;
