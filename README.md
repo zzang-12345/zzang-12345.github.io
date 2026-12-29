@@ -9,13 +9,13 @@ This repository holds the website zebulonzang.com. The site used to run on WordP
 | What | Where |
 |---|---|
 | Home page | `index.html` |
-| A page or post | its own folder holding an `index.html`: `about/index.html`, `paperweight-biennale-v/index.html`, and so on. The folder name is the web address: `zebulonzang.com/about/` |
+| A page or project | its own folder holding an `index.html`: `about/index.html`, `paperweight-biennale-v/index.html`, and so on. The folder name is the web address: `zebulonzang.com/about/` |
 | Category listings (Art, Film, MCAS, ...) | `category/<name>/index.html`. Longer lists continue in `category/<name>/page/2/`, `page/3/`, ... |
 | Images and video files | `wp-content/uploads/<year>/<month>/` |
 | Fonts, layout and styling | `wp-content/themes/ScreenThemeResFree/` |
 | Black intro screen with the video | `splash/`. See [The intro screen](#the-intro-screen) |
 | "Page not found" page | `404.html` |
-| The post editor | `editor/`. `editor/post-template.html` is the design new posts are built from |
+| The editor | `editor/`. `editor/post-template.html` is the design new projects are built from. `editor/projects.json` is the editor's list of projects. The editor keeps it up to date |
 
 The `2019/`, `2020/` and other year folders, plus `author/` and `page/`, are older WordPress list pages. You can leave them alone.
 
@@ -37,26 +37,50 @@ Check the website a minute or two later. If the change doesn't show up, refresh 
 
 **Keep images small.** About 2560 pixels on the longest side and under 5 MB is plenty for the web. GitHub rejects any file over 100 MB, and the whole site has to stay under 1 GB (it's about 620 MB now).
 
-## Adding a new project: use the editor
+## Updating the site: use the editor
 
-When there's something new to show, like a show, a finished film or a publication, go to **zebulonzang.com/editor/**. It's a simple form:
+Go to **zebulonzang.com/editor/**. It lists every project, newest first, with a search box. From there you can:
+
+- **Add a new project** (a show, a finished film, a publication): click **＋ Add a new project**.
+- **Edit a project**: click **Edit** next to it. You can change the title, categories, text, captions, images and cover.
+- **Edit the About page**: it's under **Pages**, below the project list.
+- **Delete a project**: open it with **Edit**, scroll to the bottom and click **Delete this project**. To make sure it isn't a slip, it asks you to type DELETE.
+
+### Building a page
 
 1. Type a title. The web address fills itself in.
-2. Pick where the post should appear: Art, Film, Paperweight Biennale, and so on.
-3. Build the page from blocks, in any order. Use the ↑ ↓ buttons to move them:
-   - **Text**: put it above or below anything.
-   - **Images (one under another)**: each image at full width, with an optional caption.
-   - **Slideshow**: several images in one spot that fade from one to the next every 4 seconds, with arrows, like on *Muses and Knick Knacks*. The images are cropped to the same wide 8:5 shape.
+2. Pick where the project should appear: Art, Film, Paperweight Biennale, and so on.
+3. Build the page from blocks, in any order. To move a block, drag it by its ⠿ handle or use the ↑ ↓ buttons.
+   - **Text**: put it above or below anything. Write `*word*` for *italics*, `**word**` for **bold**, and `[words](https://link)` for a link. Web addresses and email addresses become links by themselves.
+   - **Images (one under another)**: each image at full width, with an optional caption. You can also add a short description for people who can't see the image. Screen readers and search engines use it.
+   - **Slideshow**: several images in one spot that fade from one to the next every 4 seconds, with arrows, like on *Muses and Knick Knacks*. The images are cropped to the same wide 8:5 shape. Drag the small pictures to change their order, and click × to remove one.
    - **Vimeo / YouTube video**: paste the link.
-4. Click **Preview** to see how it will look, then **Publish**.
+   - **Kept as it is**: older pages have a few parts the editor can't take apart, such as galleries and special layouts. They show as grey boxes and stay exactly as they were. You can move them or remove them, but not change what's inside.
+4. You can drag images from your computer anywhere onto the page.
+5. Click **Preview** to see how it will look, then **Publish** (or **Save changes** when editing).
 
-Cover images (shown in the category grid) are cropped from the middle to one fixed size per category: Film 1024×576, Publications 768×1024, everything else 1024×683. A project with only a video gets its cover image from the video. The editor shrinks the images, builds the page in the site's design, and adds the post to the top of each category grid and to the **Recent Posts** lists. It publishes everything in one step, and the post is live about a minute later.
+### The cover image
+
+The cover image is the picture shown in the category grid. Every cover in a category is the same size: Film 1024×576, Publications 768×1024, everything else 1024×683.
+
+- At first the editor uses the first image on the page, or the video's picture.
+- **Choose from this page** or **Upload a different image** to pick another one.
+- **Click on the picture** to choose what the crop centres on, for example a face. The small previews show exactly how each tile will look.
+- For logos, choose **Show the whole image, with white edges**, so nothing gets cut off.
+
+Tick **Also show this project in the big slideshow on the homepage** to put it on the front page. Untick it later to take it off.
+
+### Nothing gets lost
+
+The editor saves your work in the browser as you type. If the tab closes or the computer restarts before you publish, open the editor again. It offers to **bring back** your unfinished work.
+
+### What publishing does
+
+The editor shrinks the images, builds the page in the site's design, and puts the project at the top of each category grid and in the **Recent Posts** lists. It also adds the project to the homepage slideshow if you ticked that box, and links the next/previous arrows. Everything goes up as one change, and the project is live about a minute later. On GitHub, every change can be undone from the history.
+
+### The access key
 
 The first time you use the editor on a computer, it asks for a **GitHub access key** and shows you how to make one, which takes about two minutes. The key is saved only in that browser. Click **Disconnect this computer** at the bottom of the editor to remove it.
-
-To fix a typo in a post after publishing, edit that post's `index.html` on GitHub (see [Changing text on a page](#changing-text-on-a-page)).
-
-To remove a post, delete its folder on GitHub. Then remove its thumbnail block from the category page (the `<div class="item stalac_box">` … `</div>` that links to it) and its line in the Recent Posts lists.
 
 ## The intro screen
 

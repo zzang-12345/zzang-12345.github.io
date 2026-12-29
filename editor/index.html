@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>New project · zebulonzang.com</title>
+<title>Editor · zebulonzang.com</title>
 <link rel="stylesheet" href="editor.css">
 </head>
 <body>
 <header class="top">
-  <a class="site" href="/">Zebulon Zang</a>
-  <span class="tag">New project</span>
+  <a class="site" href="/" target="_blank" rel="noopener">Zebulon Zang</a>
+  <a class="tag" href="#/">Editor</a>
   <span id="who" class="who"></span>
 </header>
 
 <main>
-  <!-- Step 0: connect to GitHub (only shown until a key is saved) -->
-  <section id="connect" class="card" hidden>
+  <!-- Connect to GitHub (only until a key is saved on this computer) -->
+  <section id="view-connect" class="card view" hidden>
     <h1>Connect to GitHub</h1>
-    <p>This page publishes new projects straight to the website's GitHub repository. To do that it needs a
+    <p>This editor publishes straight to the website's GitHub repository. To do that it needs a
       <strong>GitHub access key</strong> for your account. You only do this once on each computer.</p>
     <ol class="steps">
       <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New access key</a> (signed in as <strong>zzang-12345</strong>).</li>
@@ -34,34 +34,55 @@
       <button type="submit" class="primary">Connect</button>
     </form>
     <p id="connect-msg" class="msg" role="status"></p>
-    <p class="small">The key is saved only in this browser on this computer. Anyone who can use this
-      computer's browser could publish to the site, so don't connect on shared computers.</p>
+    <p class="small">The key is saved only in this browser on this computer. Don't connect on shared computers.</p>
   </section>
 
-  <!-- The post form -->
-  <form id="post" class="card" hidden novalidate>
-    <h1>Add a new project</h1>
-    <p class="hint">A new show, a finished film, a publication: anything that gets its own page on the site.</p>
+  <!-- List of projects -->
+  <section id="view-home" class="view" hidden>
+    <div class="row between">
+      <h1>Projects</h1>
+      <a class="button primary" href="#/new">＋ Add a new project</a>
+    </div>
+    <div id="drafts" class="card notice" hidden></div>
+    <div class="card">
+      <label class="search">Find a project
+        <input id="search" type="search" placeholder="Type part of a title or category…" autocomplete="off">
+      </label>
+      <p id="home-msg" class="msg" role="status"></p>
+      <ul id="project-list" class="project-list"></ul>
+    </div>
+    <div class="card">
+      <h2>Pages</h2>
+      <ul id="page-list" class="project-list"></ul>
+    </div>
+  </section>
 
-    <label>Title
+  <!-- Add / edit form -->
+  <form id="view-form" class="card view" hidden novalidate>
+    <p class="back"><a href="#/">← All projects</a></p>
+    <h1 id="form-heading">Add a new project</h1>
+    <p id="form-intro" class="hint">A new show, a finished film, a publication: anything that gets its own page on the site.</p>
+    <div id="draft-banner" class="notice" hidden></div>
+
+    <label id="title-field">Title
       <input id="title" type="text" required autocomplete="off" placeholder="e.g. Paperweight Biennale VIII, or the name of a new film">
     </label>
 
-    <label>Web address
-      <span class="addr"><span id="addr-base"></span><input id="slug" type="text" required autocomplete="off" spellcheck="false" pattern="[a-z0-9]+(-[a-z0-9]+)*"><span>/</span></span>
-      <span class="hint">Filled in from the title. Lowercase letters, numbers and dashes only.</span>
+    <label id="slug-field">Web address
+      <span class="addr"><span id="addr-base"></span><input id="slug" type="text" required autocomplete="off" spellcheck="false"><span>/</span></span>
+      <span id="slug-hint" class="hint">Filled in from the title. Lowercase letters, numbers and dashes only.</span>
     </label>
 
-    <fieldset>
+    <fieldset id="cats-field">
       <legend>Show it under</legend>
       <div id="cats" class="chips"></div>
-      <span class="hint">Pick one or more. The project's cover image goes at the top of each one you pick.</span>
+      <span class="hint">Pick one or more. The cover image goes at the top of each one you pick.</span>
     </fieldset>
 
     <fieldset>
-      <legend>Project page</legend>
-      <p class="hint">Add text, images, slideshows and videos in the order you want them on the page. Text can go above or below anything; use the ↑ ↓ buttons. You can also drag
-        images from your computer anywhere onto this page.</p>
+      <legend>Page</legend>
+      <p class="hint">Build the page from blocks. Text can go above or below anything. Drag the ⠿ handle (or use ↑ ↓) to
+        change the order. You can also drag images from your computer anywhere onto this page.</p>
       <ol id="blocks" class="blocks"></ol>
       <div class="add-row">
         <button type="button" data-add="text">+ Text</button>
@@ -72,23 +93,48 @@
       </div>
     </fieldset>
 
-    <fieldset>
-      <legend>Cover image <span class="hint" style="display:inline">(used in the category grid)</span></legend>
-      <p class="hint">By default it's the first image on the page. It's cropped from the middle to the same size as every other image in that category's grid.</p>
-      <div class="thumb-row">
-        <img id="thumb-preview" alt="" hidden>
-        <span id="thumb-label" class="hint">No image yet.</span>
-        <button type="button" id="thumb-pick">Use a different image…</button>
-        <button type="button" id="thumb-reset" hidden>Use the first image on the page</button>
-        <input id="thumb-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+    <fieldset id="cover-field">
+      <legend>Cover image <span class="hint inline">(used in the category grid)</span></legend>
+      <div class="cover">
+        <div class="cover-main">
+          <div id="cover-stage" class="cover-stage" title="Click or drag to choose what the crop centres on">
+            <canvas id="cover-canvas" width="480" height="320"></canvas>
+            <span id="cover-dot" class="cover-dot" hidden></span>
+          </div>
+          <p id="cover-label" class="hint">No image yet.</p>
+        </div>
+        <div class="cover-side">
+          <div class="cover-buttons">
+            <button type="button" id="cover-from-page">Choose from this page…</button>
+            <button type="button" id="cover-upload">Upload a different image…</button>
+            <button type="button" id="cover-auto" hidden>Use the first image (automatic)</button>
+            <input id="cover-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+          <div id="cover-pick" class="cover-pick" hidden></div>
+          <fieldset class="fit">
+            <legend class="small-legend">How it fits the tile</legend>
+            <label><input type="radio" name="fit" value="crop" checked> Crop to fill. Click the picture to choose the centre.</label>
+            <label><input type="radio" name="fit" value="contain"> Show the whole image, with white edges (good for logos)</label>
+          </fieldset>
+          <div id="cover-previews" class="cover-previews"></div>
+        </div>
       </div>
     </fieldset>
+
+    <label id="home-field" class="check"><input id="home" type="checkbox"> Also show this project in the big slideshow on the homepage</label>
 
     <div class="actions">
       <button type="button" id="preview-btn">Preview</button>
       <button type="submit" id="publish-btn" class="primary">Publish</button>
     </div>
     <div id="progress" class="progress" role="status" aria-live="polite" hidden></div>
+
+    <div id="danger" class="danger" hidden>
+      <h2>Delete this project</h2>
+      <p class="hint">Removes the page, its tile from every category grid, and its place in the sidebars and homepage.
+        It can be brought back from the site's GitHub history if needed.</p>
+      <button type="button" id="delete-btn" class="bad">Delete this project…</button>
+    </div>
   </form>
 
   <section id="preview-wrap" class="card" hidden>
@@ -96,37 +142,40 @@
       <h2>Preview</h2>
       <button type="button" id="preview-close">Close preview</button>
     </div>
-    <iframe id="preview" title="Project preview"></iframe>
+    <iframe id="preview" title="Preview of the page"></iframe>
   </section>
 
-  <p class="foot small">
-    <a href="#" id="disconnect" hidden>Disconnect this computer</a>
-    · Need to fix a typo on an older project? Edit its <code>index.html</code> on GitHub; see the README in the repository.
-  </p>
+  <p class="foot small"><a href="#" id="disconnect" hidden>Disconnect this computer</a></p>
 </main>
 
+<!-- Block templates -->
 <template id="tpl-text">
   <li class="block" data-type="text">
-    <div class="block-head"><span class="kind">Text</span><span class="tools"></span></div>
-    <textarea rows="6" placeholder="Write here. Leave an empty line between paragraphs.&#10;*italic*   **bold**   Web addresses become links."></textarea>
+    <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Text</span><span class="tools"></span></div>
+    <textarea rows="6" placeholder="Write here. Leave an empty line between paragraphs.&#10;*italic*   **bold**   [link text](https://…)   Web addresses become links."></textarea>
   </li>
 </template>
 <template id="tpl-image">
   <li class="block" data-type="image">
-    <div class="block-head"><span class="kind">Image</span><span class="tools"></span></div>
+    <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Image</span><span class="tools"></span></div>
     <div class="img-row">
       <img class="thumb" alt="">
-      <label class="grow">Caption (optional)
-        <input type="text" class="caption" placeholder="e.g. *Autopsy* (2019) cyanotype, canvas, steel">
-      </label>
+      <div class="grow">
+        <label>Caption (optional)
+          <input type="text" class="caption" placeholder="e.g. *Autopsy* (2019) cyanotype, canvas, steel">
+        </label>
+        <label>Description for people who can't see the image (optional)
+          <input type="text" class="alt" placeholder="e.g. Blue cyanotype prints hanging in a white gallery">
+        </label>
+      </div>
     </div>
   </li>
 </template>
 <template id="tpl-slideshow">
   <li class="block" data-type="slideshow">
-    <div class="block-head"><span class="kind">Slideshow</span><span class="tools"></span></div>
-    <p class="hint">Shows one image at a time and fades to the next every 4 seconds, with arrows. Every image
-      is cropped from the middle to the same wide shape (8:5). Drag images onto this box, or:</p>
+    <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Slideshow</span><span class="tools"></span></div>
+    <p class="hint">One image at a time, fading to the next every 4 seconds, with arrows. Every image is cropped from the
+      middle to the same wide shape (8:5). Drag images onto this box; drag the small pictures to reorder them.</p>
     <div class="slides"></div>
     <button type="button" class="slides-add">Add images to this slideshow…</button>
     <input type="file" class="slides-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -134,13 +183,26 @@
 </template>
 <template id="tpl-video">
   <li class="block" data-type="video">
-    <div class="block-head"><span class="kind">Video</span><span class="tools"></span></div>
+    <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Video</span><span class="tools"></span></div>
     <label>Vimeo or YouTube link
       <input type="url" class="video-url" placeholder="https://vimeo.com/123456789">
     </label>
   </li>
 </template>
+<template id="tpl-html">
+  <li class="block block-html" data-type="html">
+    <div class="block-head"><span class="handle" draggable="true" title="Drag to move">⠿</span><span class="kind">Kept as it is</span><span class="tools"></span></div>
+    <p class="html-label"></p>
+    <p class="hint">Something from the old site this editor can't change (for example a gallery or 3D viewer). It stays exactly
+      as it is; you can move or remove it.</p>
+  </li>
+</template>
 
-<script src="editor.js"></script>
+<script src="js/config.js"></script>
+<script src="js/github.js"></script>
+<script src="js/images.js"></script>
+<script src="js/content.js"></script>
+<script src="js/drafts.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
